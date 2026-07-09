@@ -5,477 +5,1093 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Kunj Training">
-<title>Kunj Training</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-title" content="Kunj System">
+<title>Kunj Training System</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --bg:#0a0a0a;
-  --surface:#141414;
-  --surface2:#1c1c1c;
-  --border:#2a2a2a;
-  --text:#f0ede8;
-  --muted:#666;
-  --green:#4ade80;
-  --green-dim:#1a3a22;
+  --bg:#0d0d0d;
+  --s1:#161616;
+  --s2:#1e1e1e;
+  --s3:#272727;
+  --border:#2e2e2e;
+  --text:#f2ede8;
+  --muted:#5a5a5a;
+  --muted2:#3a3a3a;
+  --lime:#c8f075;
+  --lime-dim:rgba(200,240,117,0.08);
+  --lime-border:rgba(200,240,117,0.2);
+  --teal:#5eead4;
+  --teal-dim:rgba(94,234,212,0.08);
   --amber:#fbbf24;
-  --amber-dim:#3a2e10;
-  --blue:#60a5fa;
-  --blue-dim:#1a2a3a;
+  --amber-dim:rgba(251,191,36,0.08);
   --coral:#fb7185;
-  --coral-dim:#3a1a20;
-  --accent:#c8f075;
+  --coral-dim:rgba(251,113,133,0.08);
+  --blue:#60a5fa;
+  --blue-dim:rgba(96,165,250,0.08);
+  --purple:#a78bfa;
+  --purple-dim:rgba(167,139,250,0.08);
 }
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;overflow:hidden}
-.app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:430px;margin:0 auto;position:relative}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow:hidden}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:430px;margin:0 auto}
 
-/* Header */
-.header{padding:16px 20px 12px;flex-shrink:0}
-.header-top{display:flex;justify-content:space-between;align-items:flex-start}
-.logo{font-size:11px;font-family:'DM Mono',monospace;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase}
-.greeting{font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-top:4px}
-.greeting span{color:var(--accent)}
-.today-pill{font-size:11px;font-family:'DM Mono',monospace;color:var(--muted);background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:4px 10px;margin-top:8px;display:inline-block}
+/* NAV */
+.top-nav{display:flex;border-bottom:1px solid var(--border);flex-shrink:0;background:var(--bg)}
+.top-nav button{flex:1;padding:14px 4px 12px;border:none;background:transparent;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s}
+.top-nav button.active{color:var(--lime);border-bottom-color:var(--lime)}
 
-/* Time Tier Selector */
-.tier-section{padding:0 20px 14px;flex-shrink:0}
-.tier-label{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);font-family:'DM Mono',monospace;margin-bottom:8px}
-.tier-row{display:flex;gap:8px}
-.tier-btn{flex:1;padding:10px 0;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer;transition:all 0.15s;position:relative;overflow:hidden}
-.tier-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(200,240,117,0.07)}
-.tier-btn .sub{display:block;font-size:9px;font-weight:400;font-family:'DM Mono',monospace;letter-spacing:0.06em;margin-top:1px;opacity:0.7}
+/* SCROLL AREA */
+.view{flex:1;overflow-y:auto;scrollbar-width:none;padding:0}
+.view::-webkit-scrollbar{display:none}
 
-/* Day strip */
-.day-strip-wrap{padding:0 20px 14px;flex-shrink:0}
-.day-strip{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+/* HEADER BAND */
+.hband{padding:20px 20px 0}
+.hband-label{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase}
+.hband-title{font-size:24px;font-weight:700;letter-spacing:-0.03em;margin-top:4px;line-height:1.1}
+.hband-title span{color:var(--lime)}
+.hband-sub{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+
+/* SECTION */
+.sec{padding:16px 20px 0}
+.sec-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* TIER SELECTOR */
+.tier-row{display:flex;gap:6px;padding:0 20px;margin-top:16px}
+.tier-btn{flex:1;padding:10px 0;border-radius:8px;border:1px solid var(--border);background:var(--s1);font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;transition:all 0.15s;text-align:center}
+.tier-btn .tsub{display:block;font-size:9px;font-weight:400;font-family:'Space Mono',monospace;letter-spacing:0.06em;margin-top:2px;color:var(--muted2)}
+.tier-btn.active{border-color:var(--lime);color:var(--lime);background:var(--lime-dim)}
+.tier-btn.active .tsub{color:rgba(200,240,117,0.5)}
+
+/* DAY PILLS */
+.day-strip{display:flex;gap:6px;padding:16px 20px 0;overflow-x:auto;scrollbar-width:none}
 .day-strip::-webkit-scrollbar{display:none}
-.day-btn{flex-shrink:0;width:52px;border-radius:12px;border:1px solid var(--border);background:var(--surface);padding:8px 0;text-align:center;cursor:pointer;transition:all 0.15s}
-.day-btn .dnum{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);letter-spacing:0.06em}
-.day-btn .dname{font-size:12px;font-weight:700;margin-top:2px;color:var(--muted)}
-.day-btn .dot{width:4px;height:4px;border-radius:50%;margin:5px auto 0;background:var(--border)}
-.day-btn.active-lower{border-color:var(--green);background:var(--green-dim)}
-.day-btn.active-lower .dname,.day-btn.active-lower .dnum{color:var(--green)}
-.day-btn.active-lower .dot{background:var(--green)}
-.day-btn.active-upper{border-color:var(--blue);background:var(--blue-dim)}
-.day-btn.active-upper .dname,.day-btn.active-upper .dnum{color:var(--blue)}
-.day-btn.active-upper .dot{background:var(--blue)}
-.day-btn.active-cond{border-color:var(--amber);background:var(--amber-dim)}
-.day-btn.active-cond .dname,.day-btn.active-cond .dnum{color:var(--amber)}
-.day-btn.active-cond .dot{background:var(--amber)}
-.day-btn.active-rest{border-color:var(--coral);background:var(--coral-dim)}
-.day-btn.active-rest .dname,.day-btn.active-rest .dnum{color:var(--coral)}
-.day-btn.active-rest .dot{background:var(--coral)}
+.day-pill{flex-shrink:0;padding:8px 12px;border-radius:20px;border:1px solid var(--border);background:var(--s1);cursor:pointer;text-align:center;transition:all 0.15s;min-width:52px}
+.day-pill .dp-num{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.06em}
+.day-pill .dp-name{font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
+.day-pill.sel-lower{border-color:var(--lime);background:var(--lime-dim)}
+.day-pill.sel-lower .dp-name,.day-pill.sel-lower .dp-num{color:var(--lime)}
+.day-pill.sel-upper{border-color:var(--teal);background:var(--teal-dim)}
+.day-pill.sel-upper .dp-name,.day-pill.sel-upper .dp-num{color:var(--teal)}
+.day-pill.sel-cond{border-color:var(--amber);background:var(--amber-dim)}
+.day-pill.sel-cond .dp-name,.day-pill.sel-cond .dp-num{color:var(--amber)}
+.day-pill.sel-rest{border-color:var(--coral);background:var(--coral-dim)}
+.day-pill.sel-rest .dp-name,.day-pill.sel-rest .dp-num{color:var(--coral)}
 
-/* Session area */
-.session-area{flex:1;overflow-y:auto;padding:0 20px 24px;scrollbar-width:none}
-.session-area::-webkit-scrollbar{display:none}
+/* SESSION CARD */
+.session-wrap{padding:16px 20px 24px}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px;gap:8px;opacity:0.3}
+.empty-state .big{font-size:40px}
+.empty-state p{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);text-align:center;line-height:1.7}
 
-.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px;opacity:0.35}
-.empty-state .big{font-size:48px}
-.empty-state p{font-size:13px;font-family:'DM Mono',monospace;color:var(--muted);text-align:center;line-height:1.6}
-
-.session-header{margin-bottom:16px}
-.session-tag{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:8px}
-.tag-lower{background:var(--green-dim);color:var(--green);border:1px solid rgba(74,222,128,0.2)}
-.tag-upper{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(96,165,250,0.2)}
+.sess-header{margin-bottom:14px}
+.sess-tag{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:8px}
+.tag-lower{background:var(--lime-dim);color:var(--lime);border:1px solid var(--lime-border)}
+.tag-upper{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(94,234,212,0.2)}
 .tag-cond{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(251,191,36,0.2)}
 .tag-rest{background:var(--coral-dim);color:var(--coral);border:1px solid rgba(251,113,133,0.2)}
-.session-title{font-size:20px;font-weight:800;letter-spacing:-0.02em;line-height:1.1}
-.duration-badge{font-size:12px;font-family:'DM Mono',monospace;color:var(--muted);margin-top:6px}
+.sess-title{font-size:20px;font-weight:700;letter-spacing:-0.02em}
+.sess-meta{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);margin-top:4px}
 
-.block{margin-bottom:14px}
-.block-header{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-family:'DM Mono',monospace;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.block-header::after{content:'';flex:1;height:1px;background:var(--border)}
-.exercise-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 14px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
-.ex-name{font-size:14px;font-weight:500;color:var(--text)}
-.ex-sets{font-size:12px;font-family:'DM Mono',monospace;color:var(--accent);font-weight:500}
+/* BENEFIT BOX */
+.benefit-box{background:linear-gradient(135deg,rgba(200,240,117,0.06),rgba(94,234,212,0.04));border:1px solid var(--lime-border);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.benefit-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--lime);margin-bottom:6px}
+.benefit-text{font-size:13px;color:rgba(242,237,232,0.8);line-height:1.6}
 
-.coach-note{background:var(--surface2);border-left:2px solid var(--accent);border-radius:0 10px 10px 0;padding:10px 14px;margin-top:14px}
-.note-label{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;font-family:'DM Mono',monospace;color:var(--accent);margin-bottom:4px}
-.note-text{font-size:13px;color:var(--muted);line-height:1.55;font-weight:400}
+/* BLOCKS */
+.block{margin-bottom:10px}
+.block-head{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.block-head::after{content:'';flex:1;height:1px;background:var(--border)}
+.ex-card{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:5px}
+.ex-row{display:flex;justify-content:space-between;align-items:flex-start}
+.ex-name{font-size:13px;font-weight:500;color:var(--text);flex:1;padding-right:8px}
+.ex-sets{font-family:'Space Mono',monospace;font-size:11px;color:var(--lime);font-weight:700;white-space:nowrap}
+.ex-alt{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+.ex-alt span{color:var(--amber)}
 
-/* Bottom nav */
-.bottom-nav{flex-shrink:0;padding:10px 20px 20px;border-top:1px solid var(--border);background:var(--bg)}
-.nav-row{display:flex;gap:8px}
-.nav-btn{flex:1;padding:12px 0;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-family:'Syne',sans-serif;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;letter-spacing:0.02em;transition:all 0.15s}
-.nav-btn.active-nav{background:var(--accent);color:#0a0a0a;border-color:var(--accent)}
+/* HIP OPENER BADGE */
+.hip-badge{background:var(--purple-dim);border:1px solid rgba(167,139,250,0.2);border-radius:8px;padding:8px 12px;margin-bottom:5px;font-size:12px;color:rgba(167,139,250,0.9)}
+.hip-badge-label{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:var(--purple);margin-bottom:2px}
 
-/* Supplement view */
-.info-area{flex:1;overflow-y:auto;padding:0 20px 24px;scrollbar-width:none}
-.info-area::-webkit-scrollbar{display:none}
-.info-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px}
-.info-card-title{font-size:14px;font-weight:700;margin-bottom:4px}
-.info-card-sub{font-size:12px;font-family:'DM Mono',monospace;color:var(--muted);margin-bottom:8px}
-.info-card-body{font-size:13px;color:var(--muted);line-height:1.6}
-.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.pill{font-size:11px;font-family:'DM Mono',monospace;padding:3px 10px;border-radius:20px;border:1px solid var(--border);color:var(--muted)}
-.pill.good{background:var(--green-dim);color:var(--green);border-color:rgba(74,222,128,0.2)}
-.pill.warn{background:var(--amber-dim);color:var(--amber);border-color:rgba(251,191,36,0.2)}
-.pill.bad{background:var(--coral-dim);color:var(--coral);border-color:rgba(251,113,133,0.2)}
-.section-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;font-family:'DM Mono',monospace;color:var(--muted);margin:18px 0 10px}
+/* CARDIO BOX */
+.cardio-box{background:var(--amber-dim);border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.cardio-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.cardio-text{font-size:13px;color:rgba(242,237,232,0.8);line-height:1.6}
 
-/* Recovery view */
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px}
-.stat-val{font-size:22px;font-weight:800;letter-spacing:-0.02em}
-.stat-label{font-size:11px;font-family:'DM Mono',monospace;color:var(--muted);margin-top:2px}
-.stat-note{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+/* COACH NOTE */
+.coach-note{background:var(--s2);border-left:2px solid var(--lime);border-radius:0 8px 8px 0;padding:10px 12px;margin-top:10px}
+.cn-label{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:var(--lime);margin-bottom:4px}
+.cn-text{font-size:12px;color:var(--muted);line-height:1.6}
 
-/* Animations */
-.session-area,
-.info-area{animation:fadein 0.2s ease}
-@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+/* HABIT TRACKER */
+.habit-date-row{display:flex;justify-content:space-between;align-items:center;padding:0 20px;margin-top:16px}
+.habit-date{font-size:16px;font-weight:700}
+.habit-date-sub{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted)}
+.habit-section{padding:12px 20px 0}
+.habit-section-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.habit-item{display:flex;justify-content:space-between;align-items:center;background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:11px 14px;margin-bottom:6px;cursor:pointer;transition:all 0.15s}
+.habit-item.done{border-color:var(--lime);background:var(--lime-dim)}
+.habit-left{display:flex;align-items:center;gap:10px}
+.habit-icon{font-size:16px;width:24px;text-align:center}
+.habit-name{font-size:13px;font-weight:500}
+.habit-item.done .habit-name{color:var(--lime)}
+.habit-check{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;transition:all 0.15s;flex-shrink:0}
+.habit-item.done .habit-check{background:var(--lime);border-color:var(--lime);color:#0d0d0d}
+.habit-progress{padding:16px 20px 0}
+.progress-bar-wrap{background:var(--s2);border-radius:4px;height:6px;overflow:hidden}
+.progress-bar-fill{height:100%;background:var(--lime);border-radius:4px;transition:width 0.3s ease}
+.progress-label{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);margin-top:6px}
+
+/* SUPPLEMENTS */
+.supp-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:13px 14px;margin-bottom:8px}
+.supp-name{font-size:14px;font-weight:600}
+.supp-dose{font-family:'Space Mono',monospace;font-size:11px;color:var(--lime);margin-top:2px}
+.supp-timing{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.supp-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.supp-pill{font-family:'Space Mono',monospace;font-size:10px;padding:2px 8px;border-radius:12px;border:1px solid var(--border)}
+.pill-good{background:var(--lime-dim);color:var(--lime);border-color:var(--lime-border)}
+.pill-warn{background:var(--amber-dim);color:var(--amber);border-color:rgba(251,191,36,0.2)}
+.pill-bad{background:var(--coral-dim);color:var(--coral);border-color:rgba(251,113,133,0.2)}
+.pill-new{background:var(--teal-dim);color:var(--teal);border-color:rgba(94,234,212,0.2)}
+
+/* HIP OPENERS VIEW */
+.hip-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:13px 14px;margin-bottom:8px}
+.hip-card-name{font-size:14px;font-weight:600}
+.hip-card-when{font-family:'Space Mono',monospace;font-size:10px;color:var(--purple);margin-top:2px}
+.hip-card-desc{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.55}
+.hip-card-time{font-family:'Space Mono',monospace;font-size:11px;color:var(--lime);margin-top:6px}
+
+/* URIC SECTION */
+.uric-stat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.uric-stat-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:12px}
+.uric-val{font-size:22px;font-weight:700;letter-spacing:-0.02em}
+.uric-val.bad{color:var(--coral)}
+.uric-val.ok{color:var(--amber)}
+.uric-val.good{color:var(--lime)}
+.uric-label{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);margin-top:2px;letter-spacing:0.06em}
+.uric-note{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4}
+
+/* BOTTOM PAD */
+.bottom-pad{height:20px;flex-shrink:0}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="header">
-    <div class="header-top">
-      <div>
-        <div class="logo">Kunj Training System</div>
-        <div class="greeting">Ready to <span>train?</span></div>
+  <div class="top-nav" id="topNav">
+    <button class="active" onclick="showView('workout',this)">Workout</button>
+    <button onclick="showView('habits',this)">Habits</button>
+    <button onclick="showView('hips',this)">Hips</button>
+    <button onclick="showView('supps',this)">Supps</button>
+    <button onclick="showView('uric',this)">Uric</button>
+  </div>
+
+  <!-- WORKOUT VIEW -->
+  <div class="view" id="v-workout">
+    <div class="hband">
+      <div class="hband-label" id="todayLabel">Loading...</div>
+      <div class="hband-title">Ready to <span>train?</span></div>
+    </div>
+
+    <div class="tier-row">
+      <button class="tier-btn active" onclick="setTier(30,this)">30<span class="tsub">essential</span></button>
+      <button class="tier-btn" onclick="setTier(45,this)">45<span class="tsub">standard</span></button>
+      <button class="tier-btn" onclick="setTier(60,this)">60<span class="tsub">full</span></button>
+    </div>
+
+    <div class="day-strip" id="dayStrip"></div>
+
+    <div class="session-wrap" id="sessionWrap">
+      <div class="empty-state">
+        <div class="big">💪</div>
+        <p>pick your time tier<br>then select a day above</p>
       </div>
     </div>
-    <div class="today-pill" id="todayPill">Loading...</div>
+    <div class="bottom-pad"></div>
   </div>
 
-  <!-- Tier selector (only in workout view) -->
-  <div class="tier-section" id="tierSection">
-    <div class="tier-label">How much time today?</div>
-    <div class="tier-row">
-      <button class="tier-btn active" onclick="setTier(30,this)">30<span class="sub">min — essential</span></button>
-      <button class="tier-btn" onclick="setTier(45,this)">45<span class="sub">min — standard</span></button>
-      <button class="tier-btn" onclick="setTier(60,this)">60<span class="sub">min — full</span></button>
+  <!-- HABITS VIEW -->
+  <div class="view" id="v-habits" style="display:none">
+    <div class="hband">
+      <div class="hband-label">Daily System</div>
+      <div class="hband-title">Habit <span>Tracker</span></div>
     </div>
-  </div>
-
-  <!-- Day strip (only in workout view) -->
-  <div class="day-strip-wrap" id="dayStripWrap">
-    <div class="day-label" style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);font-family:'DM Mono',monospace;margin-bottom:8px">Select day</div>
-    <div class="day-strip" id="dayStrip"></div>
-  </div>
-
-  <!-- Workout session content -->
-  <div class="session-area" id="sessionArea">
-    <div class="empty-state">
-      <div class="big">💪</div>
-      <p>pick your time tier<br>then tap a day above</p>
+    <div class="habit-date-row">
+      <div>
+        <div class="habit-date" id="habitDateDisplay"></div>
+        <div class="habit-date-sub">tap to tick — resets daily</div>
+      </div>
     </div>
+    <div class="habit-progress">
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
+      <div class="progress-label" id="progressLabel">0 of 0 done</div>
+    </div>
+    <div id="habitList"></div>
+    <div class="bottom-pad"></div>
   </div>
 
-  <!-- Supplement/info content (hidden by default) -->
-  <div class="info-area" id="infoArea" style="display:none"></div>
-
-  <!-- Recovery content -->
-  <div class="info-area" id="recoveryArea" style="display:none"></div>
-
-  <div class="bottom-nav">
-    <div class="nav-row">
-      <button class="nav-btn active-nav" onclick="showView('workout',this)">Workout</button>
-      <button class="nav-btn" onclick="showView('supps',this)">Supplements</button>
-      <button class="nav-btn" onclick="showView('recovery',this)">Recovery</button>
+  <!-- HIPS VIEW -->
+  <div class="view" id="v-hips" style="display:none">
+    <div class="hband">
+      <div class="hband-label">Daily Protocol</div>
+      <div class="hband-title">Hip <span>Openers</span></div>
+      <div class="hband-sub">Pick 2 daily. Rotate. Long sitting = compressed hips = lower back risk.</div>
     </div>
+    <div class="sec">
+      <div class="sec-label">Pre-training (do before gym)</div>
+      <div class="hip-card">
+        <div class="hip-card-name">90-90 Hip Stretch</div>
+        <div class="hip-card-when">Pre-training + Evening — Your #1 priority</div>
+        <div class="hip-card-desc">Sit on floor. One leg bent forward at 90°, one bent to the side at 90°. Stay upright. Hold, then switch. Opens both internal and external hip rotation simultaneously — the most complete hip opener for desk workers.</div>
+        <div class="hip-card-time">60 sec each side · 2 rounds</div>
+      </div>
+      <div class="hip-card">
+        <div class="hip-card-name">Hip Flexor Lunge Stretch</div>
+        <div class="hip-card-when">Pre-training — Direct antidote to sitting</div>
+        <div class="hip-card-desc">Half-kneeling on the floor. Back knee down, front foot forward. Drive your hips forward gently until you feel a stretch at the front of the rear hip. Keep your torso upright. This directly counters the hip flexor shortening from hours at a desk.</div>
+        <div class="hip-card-time">60 sec each side · 2 rounds</div>
+      </div>
+      <div class="sec-label" style="margin-top:14px">Post-training or evening</div>
+      <div class="hip-card">
+        <div class="hip-card-name">Pigeon Pose (Modified)</div>
+        <div class="hip-card-when">Post-training or Evening — Best for piriformis</div>
+        <div class="hip-card-desc">On the floor or supported on a flat bench. Front leg bent across, back leg extended. Lean forward gently over the front leg. Targets the piriformis and deep external rotators — the muscles that tighten most from sitting and feed your lower back pain.</div>
+        <div class="hip-card-time">90 sec each side</div>
+      </div>
+      <div class="hip-card">
+        <div class="hip-card-name">Lizard Pose (Utthan Pristhasana)</div>
+        <div class="hip-card-when">Post-training or Evening — Deep groin + hip flexor</div>
+        <div class="hip-card-desc">From a lunge position, bring your front foot to the outside of your hand. Lower your back knee to the ground. Sink hips toward the floor. One of the deepest hip openers — do this after your body is warm, never cold.</div>
+        <div class="hip-card-time">60–90 sec each side</div>
+      </div>
+      <div class="hip-card">
+        <div class="hip-card-name">Butterfly Pose (Baddha Konasana)</div>
+        <div class="hip-card-when">Evening — Inner hip + groin</div>
+        <div class="hip-card-desc">Sit on floor, soles of feet together, knees falling out to the sides. Hold your feet and gently lean forward from the hips. Best done in the evening as a wind-down. Opens the inner hip and groin that get compressed during long sitting.</div>
+        <div class="hip-card-time">2 min hold</div>
+      </div>
+      <div class="hip-card">
+        <div class="hip-card-name">Abductor Machine</div>
+        <div class="hip-card-when">In gym, 3x per week — Strengthens, not just stretches</div>
+        <div class="hip-card-desc">Seated hip abductor machine. Light to moderate weight. Slow and controlled. Strengthening the hip abductors stabilises your pelvis, reduces anterior pelvic tilt, and protects the lower back long-term. Especially important with your pinched nerve history.</div>
+        <div class="hip-card-time">3 sets × 15 reps · Light-moderate</div>
+      </div>
+    </div>
+    <div class="bottom-pad"></div>
+  </div>
+
+  <!-- SUPPLEMENTS VIEW -->
+  <div class="view" id="v-supps" style="display:none">
+    <div class="hband">
+      <div class="hband-label">Updated Protocol</div>
+      <div class="hband-title">Supple<span>ments</span></div>
+      <div class="hband-sub">Based on your July 2026 bloodwork. New additions marked.</div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Urgent additions — start now</div>
+      <div class="supp-card">
+        <div class="supp-name">Methylcobalamin B12</div>
+        <div class="supp-dose">1500 mcg daily</div>
+        <div class="supp-timing">With breakfast. Methylcobalamin form only — not cyanocobalamin. Your B12 was 191 (below range 211–911). Driving your severely elevated homocysteine of 34.86. Non-negotiable.</div>
+        <div class="supp-pills"><span class="supp-pill pill-new">★ New</span><span class="supp-pill pill-good">Morning</span><span class="supp-pill pill-warn">Retest in 10 weeks</span></div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Methylfolate (B9)</div>
+        <div class="supp-dose">400–800 mcg daily</div>
+        <div class="supp-timing">With B12, morning. Methylfolate — not regular folic acid. Works with B12 to bring down homocysteine. Active form that bypasses MTHFR gene variation common in Indians.</div>
+        <div class="supp-pills"><span class="supp-pill pill-new">★ New</span><span class="supp-pill pill-good">With B12</span></div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Vitamin B6 (Pyridoxine)</div>
+        <div class="supp-dose">25–50 mg daily</div>
+        <div class="supp-timing">With breakfast. Third arm of the homocysteine-lowering B-vitamin triad. Works together with B12 and folate.</div>
+        <div class="supp-pills"><span class="supp-pill pill-new">★ New</span><span class="supp-pill pill-good">Morning</span></div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Vitamin D3</div>
+        <div class="supp-dose">60,000 IU weekly × 8 weeks, then 2000 IU daily</div>
+        <div class="supp-timing">With a fatty meal. Your D was 29.8 — still insufficient. Target is above 50 ng/mL. Weekly loading dose for 8 weeks first, then daily maintenance. Retest at 3 months.</div>
+        <div class="supp-pills"><span class="supp-pill pill-warn">Loading phase first</span><span class="supp-pill pill-good">With fat</span><span class="supp-pill pill-warn">Retest 3 months</span></div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Vitamin C</div>
+        <div class="supp-dose">500 mg daily</div>
+        <div class="supp-timing">With breakfast. Specifically for uric acid — enhances renal excretion. Level B evidence. Also supports immune function and collagen for joint health relevant to your lower back recovery.</div>
+        <div class="supp-pills"><span class="supp-pill pill-new">★ New</span><span class="supp-pill pill-good">Uric acid</span><span class="supp-pill pill-good">Morning</span></div>
+      </div>
+      <div class="sec-label" style="margin-top:4px">Continue — working well</div>
+      <div class="supp-card">
+        <div class="supp-name">Ashwagandha KSM-66</div>
+        <div class="supp-dose">500 mg nightly</div>
+        <div class="supp-timing">Before bed. Sleep continuity improved on this. Monitor for grogginess. 8–12 week cycles with optional 2–4 week break. TSH stable — fine to continue.</div>
+        <div class="supp-pills"><span class="supp-pill pill-good">✓ Continue</span><span class="supp-pill pill-warn">Monitor thyroid 6-monthly</span></div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Magnesium Glycinate (Miduty)</div>
+        <div class="supp-dose">As per label — nightly</div>
+        <div class="supp-timing">Before bed. Serum magnesium improved from 1.9 to 2.26 — it's working. Do not take with calcium. Supports deep sleep, muscle recovery, nervous system regulation.</div>
+        <div class="supp-pills"><span class="supp-pill pill-good">✓ Continue</span><span class="supp-pill pill-bad">✗ Not with calcium</span></div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Electrolytes</div>
+        <div class="supp-dose">As needed</div>
+        <div class="supp-timing">During or post-workout on heavy sweat days. Delhi heat + conditioning sessions = electrolyte loss. Also useful on travel days.</div>
+        <div class="supp-pills"><span class="supp-pill pill-good">Conditioning days</span><span class="supp-pill pill-good">Travel days</span></div>
+      </div>
+      <div class="sec-label" style="margin-top:4px">Low priority</div>
+      <div class="supp-card">
+        <div class="supp-name">BCAAs</div>
+        <div class="supp-dose">Skip</div>
+        <div class="supp-timing">You're having whey every day. BCAAs are redundant with adequate whey intake. Save the money.</div>
+        <div class="supp-pills"><span class="supp-pill pill-bad">Not needed</span></div>
+      </div>
+    </div>
+    <div class="bottom-pad"></div>
+  </div>
+
+  <!-- URIC ACID VIEW -->
+  <div class="view" id="v-uric" style="display:none">
+    <div class="hband">
+      <div class="hband-label">Reversal Protocol</div>
+      <div class="hband-title">Uric <span>Acid</span></div>
+      <div class="hband-sub">8.2 → 8.8 mg/dL over 11 months. Trending wrong. Target: below 6.0.</div>
+    </div>
+    <div class="sec">
+      <div class="uric-stat">
+        <div class="uric-stat-card"><div class="uric-val bad">8.8</div><div class="uric-label">Jul 2026</div><div class="uric-note">Current — above safe threshold of 7.0</div></div>
+        <div class="uric-stat-card"><div class="uric-val good">&lt;6.0</div><div class="uric-label">Target</div><div class="uric-note">With your metabolic risk profile</div></div>
+      </div>
+      <div class="sec-label">Exercise levers — what helps</div>
+      <div class="supp-card">
+        <div class="supp-name">Zone 2 Cardio — Primary Tool</div>
+        <div class="supp-timing">20–25 min AMT or elliptical at conversational pace, 3–4x weekly. Improves kidney blood flow, enhances uric acid filtration, reduces insulin resistance which directly impairs uric acid excretion. Your most powerful tool.</div>
+        <div class="supp-pills"><span class="supp-pill pill-good">Highest ROI</span><span class="supp-pill pill-good">AMT preferred</span></div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Post-dinner Walk</div>
+        <div class="supp-timing">20–30 min after dinner, every night. Directly blunts post-meal uric acid spike from food metabolism. Also lowers post-meal glucose, improves next-day HRV, and aids deep sleep. Your most accessible daily lever.</div>
+        <div class="supp-pills"><span class="supp-pill pill-good">Daily</span><span class="supp-pill pill-good">Non-negotiable</span></div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Moderate Resistance Training</div>
+        <div class="supp-timing">What you're already doing. Maintains muscle mass → improves insulin sensitivity → improves uric acid excretion. Keep loads controlled — avoid max-effort training which transiently spikes uric acid via muscle breakdown.</div>
+        <div class="supp-pills"><span class="supp-pill pill-good">Continue</span><span class="supp-pill pill-bad">✗ No HIIT</span></div>
+      </div>
+      <div class="sec-label" style="margin-top:4px">Nutrition levers</div>
+      <div class="supp-card">
+        <div class="supp-name">Water — 3 to 3.5 Litres Daily</div>
+        <div class="supp-timing">This is clinical, not a wellness suggestion. Uric acid crystallises in concentrated blood. Your kidney cannot excrete what it cannot dilute. Start tracking this. Dehydration on desk days is your silent driver.</div>
+        <div class="supp-pills"><span class="supp-pill pill-warn">Most missed lever</span><span class="supp-pill pill-good">Track daily</span></div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Reduce High-Purine Foods Temporarily</div>
+        <div class="supp-timing">For 60–90 days: reduce portion size of thick dal, rajma, chole — not eliminate. Don't have all three in the same day. One legume serving per meal is fine. Retest after 90 days.</div>
+        <div class="supp-pills"><span class="supp-pill pill-warn">60-90 day trial</span></div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Avoid Concentrated Fructose</div>
+        <div class="supp-timing">Packaged juices, sweetened drinks, large quantities of very sweet fruits (mango, chikoo in excess). Fructose metabolism directly produces uric acid as a byproduct. Whole fruit 1–2 servings daily is fine. Concentrated sources are the problem.</div>
+        <div class="supp-pills"><span class="supp-pill pill-bad">✗ Packaged juices</span><span class="supp-pill pill-good">✓ Whole fruit ok</span></div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Methi Water — Keep It</div>
+        <div class="supp-timing">Your current morning ritual. Fenugreek has modest uric acid lowering effect and directly improves insulin sensitivity — both relevant for your profile. Keep this as a daily non-negotiable.</div>
+        <div class="supp-pills"><span class="supp-pill pill-good">✓ Continue daily</span><span class="supp-pill pill-good">Morning ritual</span></div>
+      </div>
+      <div class="sec-label" style="margin-top:4px">Supplements for uric acid</div>
+      <div class="supp-card">
+        <div class="supp-name">Vitamin C 500mg</div>
+        <div class="supp-timing">Already in your supplement protocol. Level B evidence for uric acid reduction via enhanced renal excretion. Take with breakfast daily.</div>
+        <div class="supp-pills"><span class="supp-pill pill-good">In your protocol</span></div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Medical Flag</div>
+        <div class="supp-timing">If uric acid crosses 9.0 on next test — discuss Febuxostat 40mg with your physician. At that level with your metabolic profile, lifestyle alone may be insufficient. Don't wait for a gout attack.</div>
+        <div class="supp-pills"><span class="supp-pill pill-bad">Physician consult if &gt;9.0</span></div>
+      </div>
+    </div>
+    <div class="bottom-pad"></div>
   </div>
 </div>
 
 <script>
-const days=[
-  {label:"D1",name:"Lower",type:"lower"},
-  {label:"D2",name:"Push",type:"upper"},
-  {label:"D3",name:"Pull",type:"upper"},
-  {label:"D4",name:"Cond",type:"cond"},
-  {label:"D5",name:"Post",type:"lower"},
-  {label:"D6",name:"Full",type:"cond"},
-  {label:"D7",name:"Rest",type:"rest"},
+// ─── DATA ───────────────────────────────────────────────────────────
+const DAYS = [
+  {label:'D1',name:'Lower',type:'lower'},
+  {label:'D2',name:'Push',type:'upper'},
+  {label:'D3',name:'Pull',type:'upper'},
+  {label:'D4',name:'Cardio',type:'cond'},
+  {label:'D5',name:'Post.',type:'lower'},
+  {label:'D6',name:'Full',type:'cond'},
+  {label:'D7',name:'Rest',type:'rest'},
 ];
 
-const sessions={
+const SESSIONS = {
   1:{
-    30:{title:"Lower body — essential",tag:"lower",blocks:[
-      {label:"Warmup — 5 min",ex:[["Hip 90-90 + glute bridge","2×10 each"]]},
-      {label:"Main — 20 min",ex:[["Leg press (machine)","3×12"],["Romanian deadlift (DBs)","3×10"],["Leg curl (machine)","2×12"]]},
-      {label:"Core — 5 min",ex:[["Dead bug","2×8"],["Side plank","20s each side"]]},
-    ],note:"Skip the walking lunge — save joints, save time. Core non-negotiables always stay."},
-    45:{title:"Lower body — standard",tag:"lower",blocks:[
-      {label:"Warmup — 7 min",ex:[["Hip 90-90","2×10"],["Glute bridge","2×12"],["Band walk","1×15"]]},
-      {label:"Main — 30 min",ex:[["Leg press","3×12"],["Romanian deadlift","3×10"],["Leg curl","3×12"],["Hip abduction machine","2×15"]]},
-      {label:"Core — 8 min",ex:[["Dead bug","3×8"],["Side plank","3×20s"],["Pallof press","2×10"]]},
-    ],note:"Hip abduction is great for glute-pelvis control which supports thoracic mechanics."},
-    60:{title:"Lower body — full",tag:"lower",blocks:[
-      {label:"Warmup — 10 min",ex:[["Hip 90-90","2×10"],["Glute bridge","3×12"],["Band walk","2×15"],["Bodyweight squat","1×15"]]},
-      {label:"Main — 35 min",ex:[["Leg press","4×12"],["Romanian deadlift","3×10"],["Leg curl","3×12"],["Hip abduction","3×15"],["Calf raises","3×15"]]},
-      {label:"Core + Zone 2 — 15 min",ex:[["Dead bug + side plank + Pallof","1 round"],["Rower easy pace","10 min"]]},
-    ],note:"Zone 2 at the end amplifies fat oxidation post-strength. Keep rower effort conversational."},
+    30:{
+      title:'Lower Body — Essential',tag:'lower',
+      benefit:'Legs are your largest muscle group. Every rep drives glucose into muscle instead of your bloodstream — directly lowering HbA1c. Hip thrust replaces deadlift safely while your lower back recovers.',
+      cardio:'No dedicated cardio today — leg work is metabolically intense enough. Add 5 min AMT warmup at easy pace.',
+      blocks:[
+        {label:'Warmup — 5 min',ex:[
+          {n:'90-90 Hip Stretch',s:'2×60s each side',alt:'Hip flexor lunge stretch'},
+          {n:'AMT Easy Pace',s:'5 min Zone 2'},
+        ]},
+        {label:'Main — 20 min',ex:[
+          {n:'Leg Press (machine)',s:'3×12',alt:'Alt: Single-leg press if bilateral feels heavy'},
+          {n:'Hip Thrust (machine)',s:'3×12',alt:'Alt: Glute bridge on floor with band'},
+          {n:'Leg Curl (machine)',s:'3×12',alt:'Alt: Nordic curl negative'},
+        ]},
+        {label:'Core — 5 min',ex:[
+          {n:'Dead Bug',s:'2×8',alt:'Alt: Bird-dog if dead bug feels unstable'},
+          {n:'Side Plank',s:'20s each side'},
+        ]},
+      ],
+      note:'No deadlifts or RDLs for 2 months. Hip thrust is your posterior chain anchor today. Keep leg press feet high on platform — reduces lower back involvement.',
+    },
+    45:{
+      title:'Lower Body — Standard',tag:'lower',
+      benefit:'Leg press + hip thrust + abductor = the safest lower body metabolic session while your back recovers. Abductor machine strengthens hip stabilisers that directly protect your lumbar spine.',
+      cardio:'10 min AMT at Zone 2 pace at the end. Conversational pace — not breathless.',
+      blocks:[
+        {label:'Warmup — 7 min',ex:[
+          {n:'90-90 Hip Stretch',s:'2×60s each side'},
+          {n:'Hip Flexor Lunge',s:'2×60s each side'},
+          {n:'AMT Easy',s:'5 min'},
+        ]},
+        {label:'Main — 28 min',ex:[
+          {n:'Leg Press',s:'3×12',alt:'Alt: Goblet squat if machine occupied'},
+          {n:'Hip Thrust (machine)',s:'3×12',alt:'Alt: Cable pull-through for glutes'},
+          {n:'Leg Curl',s:'3×12',alt:'Alt: Swiss ball curl'},
+          {n:'Hip Abductor Machine',s:'3×15',alt:'Alt: Side-lying band clamshell'},
+        ]},
+        {label:'Core + Cardio — 10 min',ex:[
+          {n:'Dead Bug',s:'3×8'},
+          {n:'Pallof Press (cable)',s:'2×10 each side',alt:'Alt: Band Pallof press'},
+          {n:'AMT Zone 2',s:'8 min conversational'},
+        ]},
+      ],
+      note:'Hip abductor machine is non-negotiable today — 3 sets. It rebuilds the lateral hip stability that protects your lower back long-term.',
+    },
+    60:{
+      title:'Lower Body — Full',tag:'lower',
+      benefit:'Your highest-value metabolic session. Large muscle group training + Zone 2 finish = 24-hour metabolic elevation. Directly impacts HbA1c, uric acid clearance, and tonight\'s deep sleep quality.',
+      cardio:'15 min AMT Zone 2 at the end. This is medicine — not optional on the 60-min day.',
+      blocks:[
+        {label:'Warmup — 10 min',ex:[
+          {n:'90-90 Hip Stretch',s:'2×60s each'},
+          {n:'Hip Flexor Lunge',s:'2×60s each'},
+          {n:'Glute Bridge',s:'2×15'},
+          {n:'AMT Easy',s:'5 min'},
+        ]},
+        {label:'Main — 35 min',ex:[
+          {n:'Leg Press',s:'4×12',alt:'Alt: Hack squat machine'},
+          {n:'Hip Thrust (machine)',s:'4×12'},
+          {n:'Leg Curl',s:'3×12'},
+          {n:'Hip Abductor',s:'3×15'},
+          {n:'Calf Raise (machine)',s:'3×15',alt:'Alt: Standing calf raises on step'},
+        ]},
+        {label:'Core + Zone 2 — 15 min',ex:[
+          {n:'Dead Bug',s:'3×8'},
+          {n:'Side Plank',s:'3×20s each'},
+          {n:'90-90 Breathing',s:'5 breaths'},
+          {n:'AMT Zone 2',s:'12 min'},
+        ]},
+      ],
+      note:'Keep reps controlled and spine neutral throughout. Post-session pigeon pose — 90 seconds each side before you leave the gym.',
+    },
   },
   2:{
-    30:{title:"Upper push — essential",tag:"upper",blocks:[
-      {label:"Warmup — 5 min",ex:[["Band pull-apart","2×15"],["Shoulder CARs","1×5 each"]]},
-      {label:"Main — 20 min",ex:[["Chest press (machine)","3×12"],["Shoulder press (machine)","3×10"],["Tricep pushdown","2×12"]]},
-      {label:"Core — 5 min",ex:[["Dead bug","2×8"],["90-90 breathing","1×5 breaths"]]},
-    ],note:"Machine press is deliberate — protects shoulder under fatigue. No barbell bench on rushed days."},
-    45:{title:"Upper push — standard",tag:"upper",blocks:[
-      {label:"Warmup — 7 min",ex:[["Band pull-apart","2×15"],["Shoulder CARs","1×5"],["Wall slide","1×10"]]},
-      {label:"Main — 28 min",ex:[["Chest press (machine)","3×12"],["Incline DB press","3×10"],["Shoulder press (machine)","3×10"],["Tricep pushdown","3×12"]]},
-      {label:"Core — 10 min",ex:[["Dead bug","3×8"],["Pallof press","3×10"],["90-90 breathing","5 breaths"]]},
-    ],note:"Wall slides take 90 seconds and are high ROI for your thoracic pattern — never skip them."},
-    60:{title:"Upper push — full",tag:"upper",blocks:[
-      {label:"Warmup — 10 min",ex:[["Band pull-apart","3×15"],["Shoulder CARs","2×5"],["Wall slide","2×10"],["Thoracic rotation","1×8 each"]]},
-      {label:"Main — 35 min",ex:[["Chest press (machine)","4×12"],["Incline DB press","3×10"],["Shoulder press (machine)","3×10"],["Lateral raise","3×15"],["Tricep pushdown","3×12"]]},
-      {label:"Core — 15 min",ex:[["Dead bug","3×8"],["Pallof press","3×10"],["Side plank","3×20s"],["90-90 breathing","5 breaths"]]},
-    ],note:"Add lateral raises only if shoulder feels clean. Your thoracic warmup here directly reduces rib-cage tightness risk."},
+    30:{
+      title:'Upper Push — Essential',tag:'upper',
+      benefit:'Chest and shoulder pressing reverses the forward-rounded posture from desk work. Thoracic extension in every pressing rep directly reduces your mid-back and neck tension. Shoulders fully cleared — use this.',
+      cardio:'No cardio today — upper push is less metabolically demanding. Focus on quality.',
+      blocks:[
+        {label:'Warmup — 5 min',ex:[
+          {n:'Band Pull-Apart',s:'2×15',alt:'Alt: Face pull with light cable'},
+          {n:'Wall Slide',s:'1×10'},
+          {n:'Shoulder CARs',s:'1×5 each side'},
+        ]},
+        {label:'Main — 20 min',ex:[
+          {n:'Chest Press (machine)',s:'3×12',alt:'Alt: DB flat press on bench'},
+          {n:'Shoulder Press (machine)',s:'3×10',alt:'Alt: DB shoulder press seated'},
+          {n:'Tricep Pushdown (cable)',s:'2×12',alt:'Alt: Overhead tricep extension'},
+        ]},
+        {label:'Core — 5 min',ex:[
+          {n:'Dead Bug',s:'2×8'},
+          {n:'90-90 Breathing',s:'5 breaths'},
+        ]},
+      ],
+      note:'Machine chest press is deliberate — protects shoulder under fatigue on shorter sessions. Shoulders are cleared but warm up thoroughly first.',
+    },
+    45:{
+      title:'Upper Push — Standard',tag:'upper',
+      benefit:'Incline pressing targets upper chest and anterior deltoid — key for your thoracic extension pattern. Wall slides in warmup directly reduce rib cage tightness. Lateral raises rebuild shoulder width that thin shirts reveal.',
+      cardio:'No cardio today — superset your sets to keep heart rate elevated.',
+      blocks:[
+        {label:'Warmup — 7 min',ex:[
+          {n:'Band Pull-Apart',s:'2×15'},
+          {n:'Wall Slide',s:'2×10',alt:'Alt: Thoracic rotation on foam roller'},
+          {n:'Shoulder CARs',s:'1×5 each'},
+        ]},
+        {label:'Main — 28 min',ex:[
+          {n:'Chest Press (machine)',s:'3×12',alt:'Alt: DB flat press'},
+          {n:'Incline DB Press',s:'3×10',alt:'Alt: Incline machine press'},
+          {n:'Shoulder Press (machine)',s:'3×10',alt:'Alt: DB seated press'},
+          {n:'Lateral Raise (DBs)',s:'3×15',alt:'Alt: Cable lateral raise'},
+          {n:'Tricep Pushdown',s:'3×12'},
+        ]},
+        {label:'Core — 10 min',ex:[
+          {n:'Dead Bug',s:'3×8'},
+          {n:'Pallof Press',s:'3×10 each',alt:'Alt: Band Pallof'},
+          {n:'90-90 Breathing',s:'5 breaths'},
+        ]},
+      ],
+      note:'Wall slides are 90 seconds and high ROI for your thoracic pattern — never skip in warmup. Add lateral raises — shoulders are cleared.',
+    },
+    60:{
+      title:'Upper Push — Full',tag:'upper',
+      benefit:'Your most complete upper push session. Thoracic warmup directly reduces rib cage restriction before loading. Chest + shoulder + tricep covered in sequence. Core work at the end resets diaphragm and closes the session properly.',
+      cardio:'10 min AMT at Zone 2 at the end — cardiovascular benefit without loading the upper body further.',
+      blocks:[
+        {label:'Warmup — 10 min',ex:[
+          {n:'Band Pull-Apart',s:'3×15'},
+          {n:'Wall Slide',s:'2×10'},
+          {n:'Shoulder CARs',s:'2×5 each'},
+          {n:'Thoracic Rotation',s:'1×8 each side'},
+        ]},
+        {label:'Main — 35 min',ex:[
+          {n:'Chest Press (machine)',s:'4×12',alt:'Alt: DB flat press'},
+          {n:'Incline DB Press',s:'3×10'},
+          {n:'Shoulder Press (machine)',s:'3×10'},
+          {n:'Lateral Raise',s:'3×15',alt:'Alt: Cable lateral raise'},
+          {n:'Chest Fly (cable)',s:'2×12',alt:'Alt: Pec deck machine'},
+          {n:'Tricep Pushdown',s:'3×12'},
+        ]},
+        {label:'Core + Zone 2 — 15 min',ex:[
+          {n:'Dead Bug',s:'3×8'},
+          {n:'Pallof Press',s:'3×10 each'},
+          {n:'Side Plank',s:'3×20s each'},
+          {n:'90-90 Breathing',s:'5 breaths'},
+          {n:'AMT Zone 2',s:'10 min'},
+        ]},
+      ],
+      note:'Thoracic rotation in warmup directly reduces your upper abdominal tension before loading the chest and shoulders. Do not skip this.',
+    },
   },
   3:{
-    30:{title:"Upper pull — essential",tag:"upper",blocks:[
-      {label:"Warmup — 5 min",ex:[["Band face pull","2×15"],["Lat stretch","1×30s each"]]},
-      {label:"Main — 20 min",ex:[["Lat pulldown (machine)","3×12"],["Seated row (machine)","3×12"],["Hammer curl","2×12"]]},
-      {label:"Core — 5 min",ex:[["Dead bug","2×8"],["Side plank","20s each"]]},
-    ],note:"Pull days protect your thoracic more than push days — never skip these."},
-    45:{title:"Upper pull — standard",tag:"upper",blocks:[
-      {label:"Warmup — 7 min",ex:[["Band face pull","2×15"],["Lat stretch","1×30s"],["Thoracic rotation","1×8 each"]]},
-      {label:"Main — 28 min",ex:[["Lat pulldown","3×12"],["Seated row","3×12"],["Chest-supported row (DB)","3×10"],["Hammer curl","3×12"]]},
-      {label:"Ripper + core — 10 min",ex:[["Torque Ripper — anti-rotation","2×10 each"],["Dead bug","2×8"]]},
-    ],note:"Chest-supported row removes spinal load — ideal on days your back feels tight."},
-    60:{title:"Upper pull — full",tag:"upper",blocks:[
-      {label:"Warmup — 10 min",ex:[["Band face pull","3×15"],["Lat stretch","2×30s"],["Thoracic rotation","2×8 each"],["Shoulder CARs","1×5"]]},
-      {label:"Main — 30 min",ex:[["Lat pulldown","4×12"],["Seated row","3×12"],["Chest-supported DB row","3×10"],["Face pull","3×15"],["Hammer curl","3×12"]]},
-      {label:"Ripper + core — 20 min",ex:[["Torque Ripper — anti-rotation","3×10 each"],["Dead bug","3×8"],["Side plank","3×20s"],["Pallof press","2×10"]]},
-    ],note:"Face pulls + Ripper train scapular stability and rotational control together — directly reduces trap tightness."},
+    30:{
+      title:'Upper Pull — Essential',tag:'upper',
+      benefit:'Pull days are your most important for posture. Every lat pulldown rep retracts your scapula and extends your thoracic — the direct antidote to hours of desk-forward posture. This session reduces your chronic trap and neck tightness more than any massage.',
+      cardio:'No cardio today. Pull work at high quality beats rushed pull + cardio.',
+      blocks:[
+        {label:'Warmup — 5 min',ex:[
+          {n:'Band Face Pull',s:'2×15',alt:'Alt: Cable face pull at eye height'},
+          {n:'Lat Stretch (overhead)',s:'1×30s each side'},
+          {n:'Thoracic Rotation',s:'1×8 each'},
+        ]},
+        {label:'Main — 20 min',ex:[
+          {n:'Lat Pulldown (machine)',s:'3×12',alt:'Alt: Assisted pull-up machine'},
+          {n:'Seated Row (machine)',s:'3×12',alt:'Alt: Cable seated row'},
+          {n:'Hammer Curl (DBs)',s:'2×12',alt:'Alt: Cable curl'},
+        ]},
+        {label:'Core — 5 min',ex:[
+          {n:'Dead Bug',s:'2×8'},
+          {n:'Side Plank',s:'20s each side'},
+        ]},
+      ],
+      note:'Pull days protect your thoracic more than push days. Never skip this session. Face pulls are the single best exercise for your neck-trap tension pattern.',
+    },
+    45:{
+      title:'Upper Pull — Standard',tag:'upper',
+      benefit:'Chest-supported row removes spinal load entirely — ideal given your lower back recovery. Face pull + lat pulldown combo trains scapular stability and rotational control simultaneously. This directly reduces your trap tightness cycle.',
+      cardio:'No cardio today — use the time for quality pulling work.',
+      blocks:[
+        {label:'Warmup — 7 min',ex:[
+          {n:'Band Face Pull',s:'2×15'},
+          {n:'Lat Stretch',s:'1×30s each'},
+          {n:'Thoracic Rotation',s:'2×8 each'},
+        ]},
+        {label:'Main — 28 min',ex:[
+          {n:'Lat Pulldown',s:'3×12',alt:'Alt: Assisted pull-up'},
+          {n:'Seated Row (cable)',s:'3×12',alt:'Alt: Machine row'},
+          {n:'Chest-Supported DB Row',s:'3×10',alt:'Alt: T-bar row machine'},
+          {n:'Face Pull (cable)',s:'3×15',alt:'Alt: Band face pull'},
+          {n:'Hammer Curl',s:'3×12'},
+        ]},
+        {label:'Core — 10 min',ex:[
+          {n:'Dead Bug',s:'3×8'},
+          {n:'Pallof Press',s:'3×10 each'},
+          {n:'90-90 Breathing',s:'5 breaths'},
+        ]},
+      ],
+      note:'Chest-supported DB row is spine-neutral — keep this in your plan while lower back is recovering. No bent-over rows for now.',
+    },
+    60:{
+      title:'Upper Pull — Full',tag:'upper',
+      benefit:'Your most comprehensive posture session. The combination of face pull + lat pulldown + chest row covers every pulling pattern. Scapular retraction, depression, and rotation all trained. Your thoracic spine gets more decompression from this session than a 30-min massage.',
+      cardio:'10 min AMT Zone 2 at the end — light enough to not fatigue the back further.',
+      blocks:[
+        {label:'Warmup — 10 min',ex:[
+          {n:'Band Face Pull',s:'3×15'},
+          {n:'Lat Stretch',s:'2×30s each'},
+          {n:'Thoracic Rotation',s:'2×8 each'},
+          {n:'Shoulder CARs',s:'1×5'},
+        ]},
+        {label:'Main — 35 min',ex:[
+          {n:'Lat Pulldown',s:'4×12'},
+          {n:'Seated Row (cable)',s:'3×12'},
+          {n:'Chest-Supported DB Row',s:'3×10',alt:'Alt: T-bar machine row'},
+          {n:'Face Pull (cable)',s:'3×15'},
+          {n:'Straight-Arm Pulldown',s:'2×12',alt:'Alt: Cable pull-over'},
+          {n:'Hammer Curl',s:'3×12'},
+        ]},
+        {label:'Core + Zone 2 — 15 min',ex:[
+          {n:'Dead Bug',s:'3×8'},
+          {n:'Side Plank',s:'3×20s each'},
+          {n:'Pallof Press',s:'2×10 each'},
+          {n:'90-90 Breathing',s:'5 breaths'},
+          {n:'AMT Zone 2',s:'10 min'},
+        ]},
+      ],
+      note:'Straight-arm pulldown trains the lat in its lengthened position — excellent for thoracic extension and rib cage mobility. Add this when time allows.',
+    },
   },
   4:{
-    30:{title:"Conditioning — essential",tag:"cond",blocks:[
-      {label:"Warmup — 3 min",ex:[["Easy rower","3 min low pace"]]},
-      {label:"Main — 22 min",ex:[["Rower Zone 2","20 min conversational"],["Sled push (if time)","2 passes"]]},
-      {label:"Core — 5 min",ex:[["90-90 breathing","5 breaths"],["Dead bug","2×8"]]},
-    ],note:"Zone 2 is the priority on 30-min days. Sled only if time allows — don't rush it."},
-    45:{title:"Conditioning — standard",tag:"cond",blocks:[
-      {label:"Warmup — 5 min",ex:[["Easy rower","5 min"]]},
-      {label:"Main — 30 min",ex:[["Rower Zone 2","20 min"],["Sled push","4 passes, rest 90s"],["Walking cooldown","5 min"]]},
-      {label:"Core — 10 min",ex:[["90-90 breathing","5 breaths"],["Dead bug","3×8"],["Side plank","2×20s"]]},
-    ],note:"Sled push is your best fat-loss tool — low impact, high calorie, no joint stress."},
-    60:{title:"Conditioning — full",tag:"cond",blocks:[
-      {label:"Warmup — 5 min",ex:[["Easy rower","5 min"]]},
-      {label:"Main — 40 min",ex:[["Rower Zone 2","25 min"],["Sled push","6 passes, rest 90s"],["Walking cooldown","10 min"]]},
-      {label:"Core — 15 min",ex:[["90-90 breathing","5 breaths"],["Dead bug","3×8"],["Pallof press","3×10"],["Side plank","3×20s"]]},
-    ],note:"25 min Zone 2 consistently will move your HbA1c and triglyceride numbers. This session alone is high-impact."},
+    30:{
+      title:'Cardio — Essential',tag:'cond',
+      benefit:'This session alone, done consistently, will move your bloodwork. Zone 2 cardio directly improves HbA1c, lowers triglycerides, raises HDL, and enhances uric acid kidney clearance. 20 minutes done regularly beats 45 minutes done occasionally.',
+      cardio:'AMT is your first choice — spine neutral, zero impact, highest calorie burn. Elliptical is second. 20 min at conversational pace — you should be able to hold a sentence.',
+      blocks:[
+        {label:'Warmup — 3 min',ex:[
+          {n:'90-90 Hip Stretch',s:'60s each side'},
+        ]},
+        {label:'Main — 22 min',ex:[
+          {n:'AMT Zone 2',s:'20 min conversational',alt:'Alt: Elliptical if AMT busy'},
+          {n:'Target HR',s:'105–115 bpm'},
+        ]},
+        {label:'Core — 5 min',ex:[
+          {n:'90-90 Breathing',s:'5 breaths'},
+          {n:'Dead Bug',s:'2×8'},
+        ]},
+      ],
+      note:'No rower for the next 6–8 weeks — catch position loads the lumbar under fatigue. AMT and elliptical only for now.',
+    },
+    45:{
+      title:'Cardio — Standard',tag:'cond',
+      benefit:'25 minutes of Zone 2 is your metabolic sweet spot. Every minute above 20 minutes compounds the mitochondrial adaptation. This session improves your HRV, which your Ultrahuman data shows is your most sensitive metabolic marker.',
+      cardio:'25 min AMT Zone 2, then 5 min easy cooldown on elliptical. Total 30 min cardio on this session.',
+      blocks:[
+        {label:'Warmup — 5 min',ex:[
+          {n:'90-90 Hip Stretch',s:'60s each side'},
+          {n:'Hip Flexor Lunge',s:'60s each side'},
+        ]},
+        {label:'Main — 30 min',ex:[
+          {n:'AMT Zone 2',s:'25 min at 105–115 bpm',alt:'Alt: Elliptical'},
+          {n:'Elliptical Cooldown',s:'5 min easy',alt:'Alt: Walk on treadmill'},
+        ]},
+        {label:'Core — 10 min',ex:[
+          {n:'Dead Bug',s:'3×8'},
+          {n:'Side Plank',s:'3×20s each'},
+          {n:'90-90 Breathing',s:'5 breaths'},
+          {n:'Pallof Press',s:'2×10 each'},
+        ]},
+      ],
+      note:'Keep AMT resistance low enough that you can speak full sentences. If you\'re gasping, you\'ve left Zone 2 — reduce resistance immediately.',
+    },
+    60:{
+      title:'Cardio — Full',tag:'cond',
+      benefit:'Your highest-impact metabolic medicine session. 35 minutes of Zone 2 sustained cardio drives significant mitochondrial adaptation, improves insulin sensitivity for the next 24 hours, enhances uric acid renal clearance, and meaningfully improves tonight\'s deep sleep. This session alone is worth three supplement changes.',
+      cardio:'35 min AMT Zone 2. This is the entire session — full focus on Zone 2. Elliptical if AMT is busy.',
+      blocks:[
+        {label:'Warmup — 5 min',ex:[
+          {n:'90-90 Hip Stretch',s:'60s each side'},
+          {n:'Hip Flexor Lunge',s:'60s each side'},
+          {n:'Glute Bridge',s:'1×15'},
+        ]},
+        {label:'Main Cardio — 35 min',ex:[
+          {n:'AMT Zone 2',s:'35 min conversational',alt:'Alt: Elliptical'},
+          {n:'HR Target',s:'105–115 bpm'},
+        ]},
+        {label:'Core — 15 min',ex:[
+          {n:'Dead Bug',s:'3×8'},
+          {n:'Side Plank',s:'3×20s each'},
+          {n:'Pallof Press',s:'3×10 each'},
+          {n:'90-90 Breathing',s:'5 breaths'},
+          {n:'Pigeon Pose',s:'90s each side'},
+        ]},
+      ],
+      note:'Pigeon pose in the cooldown is your hip opener for today — do it on the gym floor before leaving. Best time to stretch is when you\'re warm.',
+    },
   },
   5:{
-    30:{title:"Lower + posterior — essential",tag:"lower",blocks:[
-      {label:"Warmup — 5 min",ex:[["Hip 90-90","2×10"],["Glute bridge","2×12"]]},
-      {label:"Main — 20 min",ex:[["Romanian deadlift","3×10"],["Leg curl","3×12"],["Hip thrust (machine)","2×12"]]},
-      {label:"Core — 5 min",ex:[["Dead bug","2×8"],["90-90 breathing","5 breaths"]]},
-    ],note:"Posterior chain focus directly reduces anterior pelvic tilt — which reduces lower back and abdominal tension."},
-    45:{title:"Lower + posterior — standard",tag:"lower",blocks:[
-      {label:"Warmup — 7 min",ex:[["Hip 90-90","2×10"],["Glute bridge","3×12"],["Band walk","1×15"]]},
-      {label:"Main — 28 min",ex:[["Romanian deadlift","3×10"],["Leg curl","3×12"],["Hip thrust","3×12"],["Back extension (machine)","2×12"]]},
-      {label:"Core — 10 min",ex:[["Dead bug","3×8"],["Side plank","3×20s"],["Pallof press","2×10"]]},
-    ],note:"Back extension on machine keeps load controlled — key for building posterior resilience safely."},
-    60:{title:"Lower + posterior — full",tag:"lower",blocks:[
-      {label:"Warmup — 10 min",ex:[["Hip 90-90","2×10"],["Glute bridge","3×12"],["Band walk","2×15"],["Hip flexor stretch","1×30s each"]]},
-      {label:"Main — 35 min",ex:[["Romanian deadlift","4×10"],["Leg curl","3×12"],["Hip thrust","3×12"],["Back extension","3×12"],["Calf raises","2×15"]]},
-      {label:"Zone 2 + core — 15 min",ex:[["Easy rower","10 min"],["Dead bug + 90-90 breathing","1 round"]]},
-    ],note:"Hip flexor stretch in warmup is important — desk sitting compresses hip flexors daily, which feeds your anterior pelvic tilt."},
+    30:{
+      title:'Lower Posterior — Essential',tag:'lower',
+      benefit:'Posterior chain work without spinal loading. Hip thrust + leg curl rebuilds the glute-hamstring complex that was weakened by your pinched nerve episode. A stronger posterior chain is your best long-term lower back protection.',
+      cardio:'No cardio today — posterior chain work is sufficient metabolic stimulus.',
+      blocks:[
+        {label:'Warmup — 5 min',ex:[
+          {n:'Glute Bridge',s:'2×15'},
+          {n:'90-90 Hip Stretch',s:'60s each side'},
+          {n:'Band Clamshell',s:'1×15 each',alt:'Alt: Hip abductor machine'},
+        ]},
+        {label:'Main — 20 min',ex:[
+          {n:'Hip Thrust (machine)',s:'3×12',alt:'Alt: Cable pull-through'},
+          {n:'Leg Curl (machine)',s:'3×12',alt:'Alt: Swiss ball leg curl'},
+          {n:'Hip Abductor',s:'2×15',alt:'Alt: Side-lying clamshell'},
+        ]},
+        {label:'Core — 5 min',ex:[
+          {n:'Dead Bug',s:'2×8'},
+          {n:'90-90 Breathing',s:'5 breaths'},
+        ]},
+      ],
+      note:'No RDLs, no deadlifts for 2 months. Hip thrust machine is your posterior chain anchor. Keep the movement slow and controlled — feel the glute at the top.',
+    },
+    45:{
+      title:'Lower Posterior — Standard',tag:'lower',
+      benefit:'Back extension on machine safely rebuilds erector strength without free-weight spinal compression. Combined with hip thrust and leg curl, you\'re building the full posterior chain that protects your lower back from future injury.',
+      cardio:'10 min AMT at Zone 2 at the end.',
+      blocks:[
+        {label:'Warmup — 7 min',ex:[
+          {n:'Glute Bridge',s:'3×15'},
+          {n:'90-90 Hip Stretch',s:'60s each side'},
+          {n:'Hip Flexor Lunge',s:'60s each side'},
+        ]},
+        {label:'Main — 28 min',ex:[
+          {n:'Hip Thrust (machine)',s:'4×12'},
+          {n:'Leg Curl (machine)',s:'3×12'},
+          {n:'Back Extension (machine)',s:'3×12',alt:'Alt: Superman hold on floor'},
+          {n:'Hip Abductor',s:'3×15'},
+        ]},
+        {label:'Core + Zone 2 — 10 min',ex:[
+          {n:'Dead Bug',s:'3×8'},
+          {n:'Side Plank',s:'2×20s each'},
+          {n:'AMT Zone 2',s:'8 min'},
+        ]},
+      ],
+      note:'Back extension machine — use bodyweight only or very light load. This rebuilds erector resilience, not strength yet. Progress slowly over weeks.',
+    },
+    60:{
+      title:'Lower Posterior — Full',tag:'lower',
+      benefit:'Your most complete posterior chain session. Hip thrust + leg curl + back extension + abductor = every muscle protecting your lower back trained in one session. The Zone 2 finish compounds the metabolic benefit. This is your injury-prevention session as much as your training session.',
+      cardio:'15 min AMT Zone 2 at the end.',
+      blocks:[
+        {label:'Warmup — 10 min',ex:[
+          {n:'Glute Bridge',s:'3×15'},
+          {n:'90-90 Hip Stretch',s:'2×60s each'},
+          {n:'Hip Flexor Lunge',s:'2×60s each'},
+          {n:'Band Walk',s:'2×15'},
+        ]},
+        {label:'Main — 35 min',ex:[
+          {n:'Hip Thrust (machine)',s:'4×12'},
+          {n:'Leg Curl (machine)',s:'3×12'},
+          {n:'Back Extension (machine)',s:'3×12',alt:'Alt: Superman hold'},
+          {n:'Hip Abductor',s:'3×15'},
+          {n:'Calf Raise',s:'3×15'},
+        ]},
+        {label:'Zone 2 + Core — 15 min',ex:[
+          {n:'AMT Zone 2',s:'12 min'},
+          {n:'Dead Bug',s:'2×8'},
+          {n:'90-90 Breathing',s:'5 breaths'},
+        ]},
+      ],
+      note:'Hip flexor stretch in warmup is critical today — desk sitting compresses hip flexors daily, creating the anterior pelvic tilt that puts your lumbar discs at risk.',
+    },
   },
   6:{
-    30:{title:"Full body — essential",tag:"cond",blocks:[
-      {label:"Warmup — 5 min",ex:[["Thoracic rotation","1×8 each"],["Glute bridge","1×12"]]},
-      {label:"Main — 20 min",ex:[["Goblet squat (DB)","3×10"],["DB row","3×10 each"],["Shoulder press (machine)","2×12"]]},
-      {label:"Core — 5 min",ex:[["Dead bug","2×8"],["90-90 breathing","5 breaths"]]},
-    ],note:"Squat + pull + press — three movement patterns covered in 20 min. That's a complete session."},
-    45:{title:"Full body — standard",tag:"cond",blocks:[
-      {label:"Warmup — 7 min",ex:[["Thoracic rotation","2×8 each"],["Glute bridge","2×12"],["Band pull-apart","1×15"]]},
-      {label:"Main — 28 min",ex:[["Goblet squat","3×10"],["DB row","3×12 each"],["Shoulder press","3×10"],["Romanian deadlift","2×10"],["Tricep pushdown","2×12"]]},
-      {label:"Conditioning + core — 10 min",ex:[["Rower easy","5 min"],["Dead bug + Pallof press","1 round each"]]},
-    ],note:"Best session for busy weeks — covers every pattern and ends with cardio and core."},
-    60:{title:"Full body — full",tag:"cond",blocks:[
-      {label:"Warmup — 10 min",ex:[["Thoracic rotation","2×8"],["Glute bridge","3×12"],["Band pull-apart","2×15"],["Shoulder CARs","1×5"]]},
-      {label:"Main — 30 min",ex:[["Goblet squat","3×10"],["DB row","3×12 each"],["Shoulder press","3×10"],["Romanian deadlift","3×10"],["Lat pulldown","2×12"],["Tricep pushdown","2×12"]]},
-      {label:"Sled + core — 20 min",ex:[["Sled push","4 passes"],["Dead bug","3×8"],["Side plank","3×20s"],["90-90 breathing","5 breaths"]]},
-    ],note:"Best session of the week for metabolic impact — full-body strength + sled conditioning combined."},
+    30:{
+      title:'Full Body — Essential',tag:'cond',
+      benefit:'Three movement patterns — squat, pull, press — in 20 minutes. On a time-crunched day, this is your most complete session. Every pattern covered means no detraining in any area.',
+      cardio:'No dedicated cardio — full-body at moderate pace keeps HR elevated throughout.',
+      blocks:[
+        {label:'Warmup — 5 min',ex:[
+          {n:'Thoracic Rotation',s:'1×8 each'},
+          {n:'90-90 Hip Stretch',s:'60s each side'},
+        ]},
+        {label:'Main — 20 min',ex:[
+          {n:'Goblet Squat (DB)',s:'3×10',alt:'Alt: Leg press if goblet loads lower back'},
+          {n:'DB Row (chest-supported)',s:'3×10 each',alt:'Alt: Cable row'},
+          {n:'Shoulder Press (machine)',s:'2×12',alt:'Alt: DB seated press'},
+        ]},
+        {label:'Core — 5 min',ex:[
+          {n:'Dead Bug',s:'2×8'},
+          {n:'90-90 Breathing',s:'5 breaths'},
+        ]},
+      ],
+      note:'Goblet squat — keep the DB close to your chest, sit tall, don\'t let your lower back round. If it loads your back, switch to leg press immediately.',
+    },
+    45:{
+      title:'Full Body — Standard',tag:'cond',
+      benefit:'Full body + cardio combination. The metabolic impact of combining strength and Zone 2 in one session is greater than doing them separately. Best session of the week for fat loss and HbA1c impact.',
+      cardio:'12 min AMT Zone 2 after the strength work. This sequence — strength first, cardio second — maximises fat oxidation.',
+      blocks:[
+        {label:'Warmup — 7 min',ex:[
+          {n:'Thoracic Rotation',s:'2×8 each'},
+          {n:'90-90 Hip Stretch',s:'60s each side'},
+          {n:'Band Pull-Apart',s:'1×15'},
+        ]},
+        {label:'Main — 26 min',ex:[
+          {n:'Goblet Squat',s:'3×10',alt:'Alt: Leg press'},
+          {n:'Chest-Supported DB Row',s:'3×10 each'},
+          {n:'Shoulder Press (machine)',s:'3×10'},
+          {n:'Hip Thrust (machine)',s:'2×12'},
+          {n:'Tricep Pushdown',s:'2×12'},
+        ]},
+        {label:'Cardio + Core — 12 min',ex:[
+          {n:'AMT Zone 2',s:'10 min',alt:'Alt: Elliptical'},
+          {n:'Dead Bug + 90-90 Breathing',s:'1 round'},
+        ]},
+      ],
+      note:'Best session of the week for total metabolic impact. Strength then cardio sequence is deliberate — keep it in this order.',
+    },
+    60:{
+      title:'Full Body — Full',tag:'cond',
+      benefit:'Your highest total-body stimulus of the week. Every pattern, every major muscle group, followed by Zone 2 cardio. Combines maximum muscle activation with cardiovascular conditioning. Fat oxidation after this session runs elevated for 18–24 hours.',
+      cardio:'15 min AMT Zone 2 after strength. This is your most metabolically complete session of the week.',
+      blocks:[
+        {label:'Warmup — 10 min',ex:[
+          {n:'Thoracic Rotation',s:'2×8 each'},
+          {n:'90-90 Hip Stretch',s:'2×60s each'},
+          {n:'Band Pull-Apart',s:'2×15'},
+          {n:'Shoulder CARs',s:'1×5'},
+        ]},
+        {label:'Main — 35 min',ex:[
+          {n:'Goblet Squat',s:'3×10',alt:'Alt: Leg press'},
+          {n:'Chest-Supported DB Row',s:'3×10 each'},
+          {n:'Shoulder Press (machine)',s:'3×10'},
+          {n:'Hip Thrust (machine)',s:'3×12'},
+          {n:'Lat Pulldown',s:'2×12'},
+          {n:'Lateral Raise',s:'2×15'},
+          {n:'Tricep Pushdown',s:'2×12'},
+        ]},
+        {label:'Zone 2 + Core — 15 min',ex:[
+          {n:'AMT Zone 2',s:'12 min'},
+          {n:'Dead Bug',s:'2×8'},
+          {n:'Side Plank',s:'2×20s each'},
+          {n:'90-90 Breathing',s:'5 breaths'},
+        ]},
+      ],
+      note:'This is the session where everything comes together. Quality over load — every rep should be controlled. The cardio at the end is non-negotiable on the 60-min day.',
+    },
   },
   7:{
-    30:{title:"Rest & restore",tag:"rest",blocks:[
-      {label:"Movement",ex:[["Evening walk","20–30 min"],["Legs-up-the-wall","5 min"]]},
-    ],note:"Active rest. No gym. Walking + inversion support parasympathetic recovery — critical for your nervous system."},
-    45:{title:"Rest & restore",tag:"rest",blocks:[
-      {label:"Movement",ex:[["Evening walk","30–40 min"],["Legs-up-the-wall","5 min"],["90-90 breathing","5 breaths"]]},
-    ],note:"Keep movement light. The goal is nervous system downregulation, not stimulation."},
-    60:{title:"Rest & restore",tag:"rest",blocks:[
-      {label:"Movement",ex:[["Morning walk","20 min"],["Evening walk","20 min"],["Legs-up-the-wall","5 min"],["90-90 breathing","5 breaths"]]},
-    ],note:"Double walk day — great for insulin sensitivity and thoracic decompression without gym load."},
+    30:{title:'Rest + Restore',tag:'rest',
+      benefit:'Your nervous system adapts during rest, not during training. HRV rises on rest days. Tomorrow\'s session becomes more effective because of today\'s rest. This day determines the quality of next week.',
+      cardio:'20–30 min evening walk. That\'s it.',
+      blocks:[
+        {label:'Active Recovery',ex:[
+          {n:'Evening Walk',s:'20–30 min'},
+          {n:'Pigeon Pose',s:'90s each side'},
+          {n:'Butterfly Pose',s:'2 min'},
+          {n:'Legs-up-the-wall',s:'5 min'},
+          {n:'90-90 Breathing',s:'5 breaths'},
+        ]},
+      ],
+      note:'No gym. No intensity. Walking and hip openers today directly determine how well your body absorbs this week\'s training.',
+    },
+    45:{title:'Rest + Restore',tag:'rest',
+      benefit:'Active recovery drives blood flow to trained muscles without adding stress. HRV consistently rises after proper rest days. Your Ultrahuman data shows your crash days cluster after consecutive high-movement days without adequate rest.',
+      cardio:'30 min easy walk only.',
+      blocks:[
+        {label:'Active Recovery',ex:[
+          {n:'Morning Walk',s:'15 min easy'},
+          {n:'90-90 Hip Stretch',s:'2×60s each'},
+          {n:'Pigeon Pose',s:'90s each side'},
+          {n:'Butterfly Pose',s:'2 min'},
+          {n:'Legs-up-the-wall',s:'5 min'},
+          {n:'90-90 Breathing',s:'5 breaths'},
+          {n:'Evening Walk',s:'20 min'},
+        ]},
+      ],
+      note:'Double walk day if possible — morning and evening. Excellent for insulin sensitivity and uric acid clearance without gym load.',
+    },
+    60:{title:'Rest + Restore',tag:'rest',
+      benefit:'A deliberate rest day with active recovery is not weakness — it\'s system maintenance. Your HRV data shows your best training weeks follow proper rest days. This is the discipline that separates sustainable progress from injury cycles.',
+      cardio:'Two walks today — morning and evening. No gym.',
+      blocks:[
+        {label:'Full Recovery Protocol',ex:[
+          {n:'Morning Walk',s:'20 min'},
+          {n:'90-90 Hip Stretch',s:'2×60s each'},
+          {n:'Hip Flexor Lunge',s:'60s each side'},
+          {n:'Pigeon Pose',s:'90s each side'},
+          {n:'Butterfly Pose',s:'2 min'},
+          {n:'Legs-up-the-wall',s:'5 min'},
+          {n:'90-90 Breathing',s:'5 breaths'},
+          {n:'Evening Walk',s:'25–30 min'},
+        ]},
+      ],
+      note:'Best day to do your full hip opener sequence — all 5 stretches, unhurried. Do it in the evening while watching something. No screens before bed.',
+    },
   },
 };
 
-const suppContent=`
-<div class="section-label">Daily supplements</div>
-<div class="info-card">
-  <div class="info-card-title">Ashwagandha KSM-66</div>
-  <div class="info-card-sub">500 mg — nightly</div>
-  <div class="info-card-body">Reduces stress reactivity, improves sleep continuity, lowers sympathetic dominance. Working well — keep it. Reassess every 10–12 weeks with a 2–4 week break.</div>
-  <div class="pill-row"><span class="pill good">✓ Keep</span><span class="pill">8–12 week cycles</span><span class="pill warn">Monitor: grogginess</span></div>
-</div>
-<div class="info-card">
-  <div class="info-card-title">Magnesium Glycinate</div>
-  <div class="info-card-sub">Nightly — before bed</div>
-  <div class="info-card-body">Supports sleep quality, muscle recovery, and parasympathetic tone. Do not take with calcium — they compete for absorption.</div>
-  <div class="pill-row"><span class="pill good">✓ Keep</span><span class="pill bad">✗ Not with calcium</span></div>
-</div>
-<div class="info-card">
-  <div class="info-card-title">Vitamin D</div>
-  <div class="info-card-sub">Morning or with lunch</div>
-  <div class="info-card-body">Take with a fat-containing meal for optimal absorption. Important for insulin sensitivity and immune function — especially relevant for your metabolic profile.</div>
-  <div class="pill-row"><span class="pill good">✓ Morning</span><span class="pill good">✓ With fat</span></div>
-</div>
-<div class="info-card">
-  <div class="info-card-title">Calcium</div>
-  <div class="info-card-sub">With lunch — separate from magnesium</div>
-  <div class="info-card-body">Calcium citrate preferred over carbonate. Avoid with tea, coffee, iron, or magnesium. Excess calcium causes constipation and mineral imbalance.</div>
-  <div class="pill-row"><span class="pill good">✓ Citrate form</span><span class="pill bad">✗ Not with Mg/Fe</span><span class="pill bad">✗ Not with tea</span></div>
-</div>
-<div class="section-label">Low priority</div>
-<div class="info-card">
-  <div class="info-card-title">BCAAs</div>
-  <div class="info-card-sub">Low priority</div>
-  <div class="info-card-body">Adequate protein intake gives significantly better return. Not worth spending on unless protein is consistently low.</div>
-  <div class="pill-row"><span class="pill warn">Low priority</span></div>
-</div>
-<div class="info-card">
-  <div class="info-card-title">Electrolytes</div>
-  <div class="info-card-sub">During or post-workout on heavy sweat days</div>
-  <div class="info-card-body">Good fit given Indian climate, rower + sled usage, and desk fatigue. Useful on conditioning days and travel days.</div>
-  <div class="pill-row"><span class="pill good">✓ Conditioning days</span><span class="pill good">✓ Travel days</span></div>
-</div>`;
+const HABITS = [
+  {section:'Morning', items:[
+    {id:'methi',icon:'🌿',name:'Methi water first thing'},
+    {id:'sunlight',icon:'☀️',name:'10 min sunlight before office'},
+    {id:'nophone',icon:'📵',name:'No phone first 15 min of waking'},
+    {id:'hipheat',icon:'🧘',name:'Pre-gym hip opener (2 min)'},
+    {id:'whey',icon:'💪',name:'Whey protein within 45 min post-workout'},
+  ]},
+  {section:'During Day', items:[
+    {id:'water',icon:'💧',name:'3+ litres water today'},
+    {id:'standbreak',icon:'🚶',name:'Stand/walk break every 90 min'},
+    {id:'lunch',icon:'🍱',name:'Proper lunch — not skipped or rushed'},
+  ]},
+  {section:'Evening', items:[
+    {id:'walk',icon:'🌙',name:'Post-dinner walk 20–30 min'},
+    {id:'hipeve',icon:'🧘',name:'Evening hip opener (2 min)'},
+    {id:'screendown',icon:'📱',name:'Screen brightness down 60 min before bed'},
+    {id:'bed',icon:'🛏️',name:'In bed by 10pm'},
+  ]},
+];
 
-const recoveryContent=`
-<div class="stat-grid">
-  <div class="stat-card"><div class="stat-val" style="color:var(--accent)">6.1%</div><div class="stat-label">HbA1c</div><div class="stat-note">Target: below 5.7. Reversible with Zone 2 + protein + sleep.</div></div>
-  <div class="stat-card"><div class="stat-val" style="color:var(--blue)">28%</div><div class="stat-label">Body fat</div><div class="stat-note">Target: 23%. ~5kg of fat to lose. 0.5kg/week is sustainable.</div></div>
-  <div class="stat-card"><div class="stat-val" style="color:var(--green)">7–7.5h</div><div class="stat-label">Sleep</div><div class="stat-note">Interrupted. Ashwagandha + magnesium combo is helping.</div></div>
-  <div class="stat-card"><div class="stat-val" style="color:var(--amber)">77–79</div><div class="stat-label">Weight (kg)</div><div class="stat-note">Don't obsess daily. Track weekly trend only.</div></div>
-</div>
-<div class="section-label">High ROI recovery tools</div>
-<div class="info-card">
-  <div class="info-card-title">Zone 2 cardio</div>
-  <div class="info-card-body">Your single most important metabolic tool. Conversational pace on the rower. 20–25 min done consistently beats 45 min done occasionally.</div>
-  <div class="pill-row"><span class="pill good">✓ Highest ROI</span></div>
-</div>
-<div class="info-card">
-  <div class="info-card-title">Evening walk</div>
-  <div class="info-card-body">20–30 min after dinner. Directly lowers post-meal glucose, supports thoracic decompression after desk day, improves sleep onset.</div>
-  <div class="pill-row"><span class="pill good">✓ Daily</span></div>
-</div>
-<div class="info-card">
-  <div class="info-card-title">90-90 breathing</div>
-  <div class="info-card-body">5 breaths at end of every session. Resets diaphragm position, reduces rib cage tension, downregulates nervous system. Takes 2 minutes.</div>
-  <div class="pill-row"><span class="pill good">✓ Every session</span></div>
-</div>
-<div class="info-card">
-  <div class="info-card-title">Morning sunlight</div>
-  <div class="info-card-body">10 min outside within 30 min of waking. Sets circadian rhythm, improves sleep quality at night, boosts morning alertness without caffeine.</div>
-  <div class="pill-row"><span class="pill good">✓ Daily</span></div>
-</div>
-<div class="section-label">Manual therapy</div>
-<div class="info-card">
-  <div class="info-card-title">Cupping</div>
-  <div class="info-card-sub">Once every 2–3 weeks</div>
-  <div class="info-card-body">Temporary decompression and circulation. Always follow with mobility or walking — otherwise relief becomes temporary dependency.</div>
-</div>
-<div class="info-card">
-  <div class="info-card-title">Dry needling</div>
-  <div class="info-card-sub">Every 2–4 weeks</div>
-  <div class="info-card-body">Target: upper traps, thoracic paraspinals, glutes. Follow with movement within 24 hours for maximum benefit.</div>
-</div>
-<div class="section-label">Avoid over-relying on</div>
-<div class="info-card">
-  <div class="info-card-body" style="color:var(--muted)">Aggressive stretching · Excess massage dependency · Random HIIT sessions · Therapy without movement following it</div>
-  <div class="pill-row"><span class="pill bad">✗ Low ROI for your profile</span></div>
-</div>`;
+// ─── STATE ───────────────────────────────────────────────────────────
+let currentTier = 30;
+let currentDay = null;
+let habitState = {};
 
-let currentTier=30;
-let currentDay=null;
-let currentView='workout';
+// ─── INIT ────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const d = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  document.getElementById('todayLabel').textContent = days[d.getDay()] + ', ' + d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  document.getElementById('habitDateDisplay').textContent = d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
 
-// Set today's date pill
-const d=new Date();
-const days_of_week=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-document.getElementById('todayPill').textContent=days_of_week[d.getDay()]+', '+d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-
-// Build day strip
-const strip=document.getElementById('dayStrip');
-days.forEach((day,i)=>{
-  const btn=document.createElement('button');
-  btn.className='day-btn';
-  btn.id='daybtn'+(i+1);
-  btn.innerHTML=`<div class="dnum">${day.label}</div><div class="dname">${day.name}</div><div class="dot"></div>`;
-  btn.onclick=()=>selectDay(i+1,btn,day.type);
-  strip.appendChild(btn);
+  buildDayStrip();
+  loadHabits();
+  renderHabits();
 });
 
-function setTier(t,el){
-  currentTier=t;
+function buildDayStrip(){
+  const strip = document.getElementById('dayStrip');
+  DAYS.forEach((day,i)=>{
+    const pill = document.createElement('div');
+    pill.className = 'day-pill';
+    pill.id = 'pill-'+(i+1);
+    pill.innerHTML = `<div class="dp-num">${day.label}</div><div class="dp-name">${day.name}</div>`;
+    pill.onclick = () => selectDay(i+1, pill, day.type);
+    strip.appendChild(pill);
+  });
+}
+
+function setTier(t, el){
+  currentTier = t;
   document.querySelectorAll('.tier-btn').forEach(b=>b.classList.remove('active'));
   el.classList.add('active');
   if(currentDay) renderSession(currentDay);
 }
 
-function selectDay(d,btn,type){
-  currentDay=d;
-  document.querySelectorAll('.day-btn').forEach(b=>{b.className='day-btn'});
-  btn.className='day-btn active-'+type;
+function selectDay(d, pill, type){
+  currentDay = d;
+  document.querySelectorAll('.day-pill').forEach(p=>{p.className='day-pill'});
+  pill.className = 'day-pill sel-'+type;
   renderSession(d);
 }
 
 function renderSession(d){
-  const s=sessions[d][currentTier];
-  const tagClass='tag-'+s.tag;
-  let html=`<div class="session-header"><span class="session-tag ${tagClass}">${s.tag}</span><div class="session-title">${s.title}</div><div class="duration-badge">${currentTier} min session</div></div>`;
+  const s = SESSIONS[d][currentTier];
+  let html = `<div class="sess-header">
+    <span class="sess-tag tag-${s.tag}">${s.tag}</span>
+    <div class="sess-title">${s.title}</div>
+    <div class="sess-meta">${currentTier} min session</div>
+  </div>`;
+
+  html += `<div class="benefit-box">
+    <div class="benefit-label">Why This Session</div>
+    <div class="benefit-text">${s.benefit}</div>
+  </div>`;
+
+  if(s.cardio){
+    html += `<div class="cardio-box">
+      <div class="cardio-label">Cardio Guide</div>
+      <div class="cardio-text">${s.cardio}</div>
+    </div>`;
+  }
+
   s.blocks.forEach(b=>{
-    html+=`<div class="block"><div class="block-header">${b.label}</div>`;
-    b.ex.forEach(([name,sets])=>{
-      html+=`<div class="exercise-card"><span class="ex-name">${name}</span><span class="ex-sets">${sets}</span></div>`;
+    html += `<div class="block"><div class="block-head">${b.label}</div>`;
+    b.ex.forEach(e=>{
+      html += `<div class="ex-card"><div class="ex-row">
+        <span class="ex-name">${e.n}</span>
+        <span class="ex-sets">${e.s}</span>
+      </div>`;
+      if(e.alt) html += `<div class="ex-alt"><span>Alt:</span> ${e.alt.replace('Alt: ','')}</div>`;
+      html += `</div>`;
     });
-    html+=`</div>`;
+    html += `</div>`;
   });
-  if(s.note) html+=`<div class="coach-note"><div class="note-label">Coach note</div><div class="note-text">${s.note}</div></div>`;
-  const area=document.getElementById('sessionArea');
-  area.innerHTML=html;
-  area.style.animation='none';
-  area.offsetHeight;
-  area.style.animation='fadein 0.2s ease';
+
+  if(s.note){
+    html += `<div class="coach-note"><div class="cn-label">Coach Note</div><div class="cn-text">${s.note}</div></div>`;
+  }
+
+  const wrap = document.getElementById('sessionWrap');
+  wrap.innerHTML = html;
+  wrap.style.animation = 'none';
+  wrap.offsetHeight;
+  wrap.style.animation = '';
+  wrap.scrollTop = 0;
 }
 
-function showView(view,el){
-  currentView=view;
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active-nav'));
-  el.classList.add('active-nav');
+// ─── HABITS ─────────────────────────────────────────────────────────
+function getTodayKey(){
+  const d = new Date();
+  return `habits-${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+}
 
-  const sessionArea=document.getElementById('sessionArea');
-  const infoArea=document.getElementById('infoArea');
-  const recoveryArea=document.getElementById('recoveryArea');
-  const tierSection=document.getElementById('tierSection');
-  const dayStripWrap=document.getElementById('dayStripWrap');
+function loadHabits(){
+  const key = getTodayKey();
+  const saved = localStorage.getItem(key);
+  habitState = saved ? JSON.parse(saved) : {};
+}
 
-  if(view==='workout'){
-    sessionArea.style.display='';
-    infoArea.style.display='none';
-    recoveryArea.style.display='none';
-    tierSection.style.display='';
-    dayStripWrap.style.display='';
-  } else if(view==='supps'){
-    sessionArea.style.display='none';
-    infoArea.style.display='';
-    recoveryArea.style.display='none';
-    tierSection.style.display='none';
-    dayStripWrap.style.display='none';
-    infoArea.innerHTML=suppContent;
-  } else {
-    sessionArea.style.display='none';
-    infoArea.style.display='none';
-    recoveryArea.style.display='';
-    tierSection.style.display='none';
-    dayStripWrap.style.display='none';
-    recoveryArea.innerHTML=recoveryContent;
-  }
+function saveHabits(){
+  localStorage.setItem(getTodayKey(), JSON.stringify(habitState));
+}
+
+function toggleHabit(id){
+  habitState[id] = !habitState[id];
+  saveHabits();
+  renderHabits();
+}
+
+function renderHabits(){
+  const list = document.getElementById('habitList');
+  let html = '';
+  let total = 0, done = 0;
+
+  HABITS.forEach(section=>{
+    html += `<div class="habit-section"><div class="habit-section-label">${section.section}</div>`;
+    section.items.forEach(item=>{
+      total++;
+      const isDone = !!habitState[item.id];
+      if(isDone) done++;
+      html += `<div class="habit-item ${isDone?'done':''}" onclick="toggleHabit('${item.id}')">
+        <div class="habit-left">
+          <div class="habit-icon">${item.icon}</div>
+          <div class="habit-name">${item.name}</div>
+        </div>
+        <div class="habit-check">${isDone?'✓':''}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  list.innerHTML = html;
+  const pct = total > 0 ? Math.round(done/total*100) : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${done} of ${total} done · ${pct}%`;
+}
+
+// ─── VIEW SWITCHING ──────────────────────────────────────────────────
+function showView(view, el){
+  ['workout','habits','hips','supps','uric'].forEach(v=>{
+    document.getElementById('v-'+v).style.display = v===view ? '' : 'none';
+  });
+  document.querySelectorAll('.top-nav button').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  if(view==='habits'){ loadHabits(); renderHabits(); }
 }
 </script>
 </body>
